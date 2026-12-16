@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSOMNIA — место тёплых встреч</title>
+<style>
+  :root{
+    --page-bg:#d9d2c7;
+    --col-bg:#f6efe5;
+    --card-bg:#fbf7f0;
+    --review-bg:#ecdfcd;
+    --dark:#2b211b;
+    --text:#3b2f28;
+    --muted:#9b8f84;
+    --radius:18px;
+    --gis-green:#00a000;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:'Manrope','Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--page-bg);
+    color:var(--text);
+    display:flex;justify-content:center;
+  }
+  .page{
+    width:100%;max-width:430px;
+    background:var(--col-bg);
+    min-height:100vh;
+    padding-bottom:28px;
+    box-shadow:0 0 40px rgba(0,0,0,.15);
+  }
+
+  /* ---------- ШАПКА ---------- */
+  .cover{position:relative;line-height:0}
+  .cover img.banner{width:100%;height:auto;display:block}
+  .logo-wrap{
+    position:absolute;left:50%;bottom:-52px;transform:translateX(-50%);
+    z-index:3;
+  }
+  .logo{
+    width:104px;height:104px;border-radius:50%;
+    background:var(--col-bg);
+    border:4px solid var(--col-bg);
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .logo img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* ---------- БЛОК ОТЗЫВОВ ---------- */
+  .section{padding:0 16px;margin-top:22px}
+  .section.reviews{margin-top:66px}
+  .review{background:var(--review-bg);border-radius:22px;padding:22px 18px;text-align:center}
+  .review h2{font-size:19px;font-weight:800;color:var(--dark)}
+  .review p{margin-top:8px;font-size:13px;line-height:1.5;color:#7d7167}
+  .geo-btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin-top:14px;background:var(--dark);color:#fff;text-decoration:none;
+    border-radius:14px;padding:15px;font-size:14px;font-weight:700;
+    transition:opacity .15s ease, transform .15s ease;
+  }
+  .geo-btn:hover{opacity:.9}
+  .geo-btn:active{transform:scale(.98)}
+  .badge{
+    flex:0 0 24px;width:24px;height:24px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;
+  }
+  .badge.vk{background:#0077ff;font-size:9px}
+  .badge.ya{background:#fc3f1d;font-size:12px}
+  .badge.gis{background:var(--gis-green);font-size:6.5px;letter-spacing:-0.3px}
+
+  /* ---------- КАРТОЧКИ КОНТАКТОВ ---------- */
+  .card{
+    display:flex;align-items:center;gap:14px;
+    background:var(--card-bg);border-radius:var(--radius);padding:16px;
+    text-decoration:none;color:inherit;
+    box-shadow:0 2px 8px rgba(43,33,27,.05);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .card:not(.static):hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(43,33,27,.1)}
+  .card:not(.static):active{transform:scale(.98)}
+  .icon{flex:0 0 44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .icon svg{width:24px;height:24px;fill:#fff}
+  .icon.vk{background:#0077ff}
+  .icon.clock{background:#efe3d2}
+  .icon.clock svg{fill:var(--dark)}
+  .icon.phone{background:#e2f3e6}
+  .icon.phone svg{fill:#3aa15a}
+  .card .txt{flex:1;min-width:0}
+  .card .txt b{display:block;font-size:15px;font-weight:700}
+  .card .txt small{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+  .chev{flex:0 0 auto;color:#c4b7a8;font-size:20px;line-height:1}
+  .stack .card + .card{margin-top:12px}
+
+  footer{margin-top:30px;text-align:center;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ШАПКА -->
+  <div class="cover">
+    <img class="banner" src="cover.jpg" alt="Кофейня INSOMNIA — место тёплых встреч">
+    <div class="logo-wrap">
+      <div class="logo">
+        <img src="logo.png" alt="Логотип INSOMNIA">
+      </div>
+    </div>
+  </div>
+
+  <!-- СБОР ОТЗЫВОВ -->
+  <div class="section reviews">
+    <div class="review">
+      <h2>Оцените нас на картах</h2>
+      <p>Будем благодарны за вашу оценку и честный отзыв.<br>Спасибо, что выбираете нас!</p>
+
+      <a class="geo-btn" href="https://vk.ru/reviews-210598956" target="_blank" rel="noopener">
+        <span class="badge vk">VK</span> Отзывы в ВК
+      </a>
+      <a class="geo-btn" href="https://yandex.ru/maps/org/insomnia_coffee/34713649681?si=tx8kaxtg9q4mhyqbqe5rb3zk8m" target="_blank" rel="noopener">
+        <span class="badge ya">Я</span> Отзыв в Яндекс Картах
+      </a>
+      <a class="geo-btn" href="https://2gis.ru/chajkovskij/firm/70000001060451663/tab/reviews" target="_blank" rel="noopener">
+        <span class="badge gis">2ГИС</span> Отзывы в 2ГИС
+      </a>
+    </div>
+  </div>
+
+  <!-- КОНТАКТЫ И СОЦСЕТИ -->
+  <div class="section stack">
+    <a class="card" href="https://vk.ru/insomnia__coffee" target="_blank" rel="noopener">
+      <span class="icon vk">
+        <svg viewBox="0 0 24 24"><path d="M12.8 16.5c-5.3 0-8.6-3.7-8.7-9.8h2.7c.1 4.5 2.1 6.4 3.6 6.8V6.7h2.6v3.9c1.5-.2 3-1.9 3.6-3.9h2.5c-.4 2.4-2 4.1-3.1 4.8 1.1.6 3 2.1 3.7 5h-2.8c-.6-1.8-2-3.2-3.9-3.4v3.4h-.3z"/></svg>
+      </span>
+      <span class="txt"><b>Сообщество в ВК</b><small>Новости и акции</small></span>
+      <span class="chev">›</span>
+    </a>
+
+    <div class="card static">
+      <span class="icon clock">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.1.8-1.3-4.5-2.7V7z"/></svg>
+      </span>
+      <span class="txt">
+        <b>Каждый день для вас</b>
+        <small>Пн–Пт 7:30–20:00<br>Сб–Вс 9:00–20:00</small>
+      </span>
+    </div>
+
+    <a class="card" href="tel:+79028301343">
+      <span class="icon phone">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>
+      </span>
+      <span class="txt"><b>Позвонить</b><small>+7 (902) 830-13-43</small></span>
+      <span class="chev">›</span>
+    </a>
+  </div>
+
+  <footer>© INSOMNIA — сеть кофеен</footer>
+</div>
+</body>
+</html>
